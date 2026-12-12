@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light dark;
   --bg: #fdfcfa;
   --surface: #f4f2ee;
   --text: #1f2328;
@@ -87,6 +88,8 @@ th, td { border-bottom: 1px solid var(--border); padding: 0.4rem 0.6rem; text-al
 
 .muted { color: var(--muted); }
 .small { font-size: 0.9rem; }
+/* "All publications →" style links: padded so they are easy to tap. */
+.more { display: inline-block; padding: 0.5rem 0; }
 .sans { font-family: var(--sans); }
 
 .page-header { margin: 2.5rem 0 1.5rem; }
@@ -117,7 +120,7 @@ th, td { border-bottom: 1px solid var(--border); padding: 0.4rem 0.6rem; text-al
   color: var(--accent);
   text-decoration: none;
 }
-a.pill { font-size: 0.82rem; padding: 0.3rem 0.7rem; }
+a.pill { font-size: 0.82rem; padding: 0.45rem 0.8rem; }
 a.pill:hover { text-decoration: underline; }
 
 /* Links get padding so each is a comfortable tap target; the negative margin keeps the text where it was. */
@@ -141,6 +144,16 @@ a.pill:hover { text-decoration: underline; }
 .prose > :first-child { margin-top: 0; }
 
 @media print {
+  /* Always print with the light palette, even when the screen is in dark mode. */
+  :root {
+    --bg: #fff;
+    --surface: #f4f2ee;
+    --text: #000;
+    --muted: #444;
+    --border: #ccc;
+    --accent: #000;
+    --accent-soft: #eee;
+  }
   .site-header, .site-footer, .no-print { display: none !important; }
   .title-link { text-decoration: none; }
   body { background: white; color: black; font-size: 11pt; }

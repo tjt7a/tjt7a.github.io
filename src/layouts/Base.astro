@@ -10,6 +10,9 @@ interface Props {
 const { title, description = site.description } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.title}`;
 const path = Astro.url.pathname;
+const pageUrl = new URL(path, Astro.site);
+// Shown when a link to the site is shared; the image lives at public/og.png.
+const previewImage = new URL('/og.png', Astro.site);
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 
@@ -20,9 +23,18 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="canonical" href={pageUrl} />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:url" content={pageUrl} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content={previewImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}, ${site.title}, ${site.affiliation}`} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -70,17 +82,18 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     align-items: baseline;
     justify-content: space-between;
     gap: 0.5rem 1.5rem;
-    padding-top: 1rem;
-    padding-bottom: 1rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
   }
   .site-name {
     font-weight: 600;
     font-size: 1.05rem;
     color: var(--text);
     text-decoration: none;
+    padding: 0.5rem 0;
   }
   nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; font-size: 0.95rem; }
-  nav a { color: var(--muted); text-decoration: none; }
+  nav a { color: var(--muted); text-decoration: none; padding: 0.5rem 0; }
   nav a:hover, nav a[aria-current='page'] { color: var(--text); }
   nav a[aria-current='page'] { font-weight: 500; }
   /* Phones: tighten the header so the name and nav share one line. */
@@ -88,6 +101,10 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     .header-inner { gap: 0.5rem 0.75rem; }
     .site-name { font-size: 1rem; }
     nav { gap: 0.25rem 0.85rem; font-size: 0.9rem; }
+  }
+  /* Very narrow screens: the header wraps to two lines, so let it scroll away. */
+  @media (max-width: 21.9rem) {
+    .site-header { position: static; }
   }
   main { padding-bottom: 4rem; min-height: 70vh; }
   .site-footer {

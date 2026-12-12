@@ -16,7 +16,7 @@ const pubs = (await getEntries(project.data.publications)).sort(byRecency);
 
 <Base title={project.data.title} description={project.data.summary}>
   <header class="page-header">
-    <p class="sans small"><a href="/research/">← Research</a></p>
+    <p class="sans small back"><a class="more" href="/research/">← Research</a></p>
     <h1>{project.data.title}</h1>
     <p>{project.data.summary}</p>
     {project.data.links.length > 0 && (
@@ -32,3 +32,7 @@ const pubs = (await getEntries(project.data.publications)).sort(byRecency);
     </>
   )}
 </Base>
+
+<style>
+  .back { margin: 0 0 0.5rem; }
+</style>

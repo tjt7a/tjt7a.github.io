@@ -58,7 +58,7 @@ const recentNotes = (await getNotes()).slice(0, 4);
           </li>
         ))}
       </ul>
-      <p class="sans small"><a href="/research/">All research →</a></p>
+      <p class="sans small"><a class="more" href="/research/">All research →</a></p>
     </>
   )}
 
@@ -66,7 +66,7 @@ const recentNotes = (await getNotes()).slice(0, 4);
     <>
       <h2 class="section-title">Selected publications</h2>
       <ul class="plain-list">{selected.map((pub) => <Publication pub={pub} />)}</ul>
-      <p class="sans small"><a href="/publications/">All publications →</a></p>
+      <p class="sans small"><a class="more" href="/publications/">All publications →</a></p>
     </>
   )}
 
@@ -74,7 +74,7 @@ const recentNotes = (await getNotes()).slice(0, 4);
     <>
       <h2 class="section-title">Recently in the wiki</h2>
       <NoteList notes={recentNotes} />
-      <p class="sans small"><a href="/wiki/">Browse the wiki →</a></p>
+      <p class="sans small"><a class="more" href="/wiki/">Browse the wiki →</a></p>
     </>
   )}
 </Base>

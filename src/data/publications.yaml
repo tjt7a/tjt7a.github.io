@@ -35,14 +35,18 @@
   year: 2026
   type: conference
   note: "3rd Place, Reconfigurable Computing Challenge"
+  links:
+    - { label: IEEE Xplore, href: "https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=11552659" }
 
 - id: efimov-2026-pcre
   title: "Normal Forms for Perl-Compatible Regular Expressions"
-  authors: ["O. Efimov", "N. Y. Canton", "T. Tracy II", "W. Zheng", "K. Skadron", "K. Angstadt"]
+  authors: ["O. Efimov", "T. Tracy II", "W. Zheng", "K. Skadron", "K. Angstadt"]
   venue: "30th International Conference on Implementation and Application of Automata (CIAA), Tool Track"
   short: "CIAA"
   year: 2026
   type: conference
+  links:
+    - { label: PDF, href: "https://research.cs.queensu.ca/ciaa2026/CIAA2026ToolTrack.pdf#page=20" }
 
 - id: horne-2024-fish
   title: "Automated Acoustic Monitoring of Fish for Near-Real-Time Resource Management"
@@ -141,6 +145,8 @@
   short: "FMCAD"
   year: 2020
   type: conference
+  links:
+    - { label: DOI, href: "https://doi.org/10.34727/2020/isbn.978-3-85448-042-6_10" }
 
 - id: gonzalez-2020-sigma-delta
   title: "Towards On-Node Machine Learning for Ultra-Low-Power Sensors Using Asynchronous Σ∆ Streams"
@@ -230,3 +236,5 @@
   short: "ASBD"
   year: 2015
   type: workshop
+  links:
+    - { label: PDF, href: "https://www.cs.virginia.edu/~skadron/Papers/tracy-NFA-Levenshtein-asbd15.pdf" }
