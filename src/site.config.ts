@@ -27,6 +27,14 @@ export const site = {
     pdf: '/cv.pdf' as string | null,
     updated: 'November 13, 2026',
   },
+  // The walkable 3D scan on the home page, or null to hide that section.
+  // `viewer` is the scan viewer in its bare walk-through form (?embed=1). The #walk= part is where
+  // a visitor starts: x, z, direction, tilt, eye height. To change it, walk to a spot in the full
+  // viewer and copy the #walk=… ending from the address bar.
+  officeTour: {
+    viewer: 'https://tjt7a.github.io/3dviewer/?embed=1&scan=fused-scan.ply.gz#walk=-0.2,2.2,5.9,-0.2,1.5',
+    poster: '/office-preview.jpg',
+  } as { viewer: string; poster: string } | null,
 };
 
 export const nav = [

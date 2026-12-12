@@ -19,6 +19,7 @@ npm run preview  # serves dist/ to check the production build
 | Publications                  | `src/data/publications.yaml`                 |
 | CV sections                   | `src/data/cv.yaml`                           |
 | CV PDF download               | add `public/cv.pdf`                          |
+| Office walk-through (home)    | `officeTour` in `src/site.config.ts`         |
 | Research projects             | `src/content/projects/*.md`                  |
 | Wiki notes                    | `src/content/wiki/*.md`                      |
 | Colors and fonts              | `src/styles/global.css`                      |

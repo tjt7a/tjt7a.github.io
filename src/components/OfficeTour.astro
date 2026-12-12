@@ -1,0 +1,97 @@
+---
+// A 3D scan of the office that visitors can walk around. Only a still image is loaded with the
+// page; the scan viewer (a separate site, framed here) starts when the visitor asks for it.
+import { site } from '../site.config';
+
+const tour = { ...site.officeTour! };
+// For trying an unpublished viewer: PUBLIC_OFFICE_VIEWER=http://localhost:4455/?embed=1… npm run dev
+if (import.meta.env.PUBLIC_OFFICE_VIEWER) tour.viewer = import.meta.env.PUBLIC_OFFICE_VIEWER;
+// The same viewer with its menus, for anyone who wants the full-detail scan and the tools. It
+// opens at the same spot: the configured start, or wherever the visitor has walked to (see below).
+const full = new URL(tour.viewer);
+full.searchParams.delete('embed');
+const fullBase = full.href.split('#')[0];
+---
+
+<figure class="tour">
+  <div class="frame" data-viewer={tour.viewer}>
+    <a class="poster" href={full.href}>
+      <img
+        src={tour.poster}
+        alt="Still from a 3D scan of my office, showing the whiteboard, desk and shelves"
+        width="1280"
+        height="800"
+        loading="lazy"
+      />
+      <span class="start">Walk around my office</span>
+    </a>
+  </div>
+  <figcaption>
+    A 3D scan of my office in Rice Hall, captured with an iPhone 15 Pro. Drag to look around, tap a spot to walk there, or use the
+    arrow keys or W A S D. <a class="full" href={full.href} data-base={fullBase}>Open the full viewer</a>
+  </figcaption>
+</figure>
+
+<script>
+  for (const tour of document.querySelectorAll<HTMLElement>('.tour')) {
+    const frame = tour.querySelector<HTMLElement>('.frame')!;
+    const full = tour.querySelector<HTMLAnchorElement>('a.full')!;
+    frame.querySelector('.poster')!.addEventListener('click', (event) => {
+      event.preventDefault();
+      const viewer = document.createElement('iframe');
+      viewer.src = frame.dataset.viewer!;
+      viewer.title = '3D walk-through of my office';
+      viewer.allow = 'fullscreen';
+      viewer.addEventListener('load', () => viewer.focus());   // so the arrow keys work straight away
+      frame.replaceChildren(viewer);
+
+      // The viewer reports where the visitor is standing; "Open the full viewer" then starts there.
+      addEventListener('message', (e) => {
+        if (e.source !== viewer.contentWindow || e.data?.source !== 'scan-viewer') return;
+        if (/^#walk=[-\d.,e]+$/.test(e.data.view)) full.href = full.dataset.base + e.data.view;
+      });
+    });
+  }
+</script>
+
+<style>
+  .tour { margin: 0; }
+  .frame {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+  .poster, .poster img, .frame :global(iframe) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .poster img { object-fit: cover; }
+  .start {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    white-space: nowrap;
+    padding: 0.7rem 1.2rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--bg);
+    box-shadow: 0 2px 12px rgb(0 0 0 / 0.35);
+  }
+  .poster:hover .start, .poster:focus-visible .start { outline: 3px solid var(--bg); }
+  figcaption { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+  @media (max-width: 34rem) {
+    .frame { aspect-ratio: 1 / 1; }
+  }
+  @media print {
+    .start { display: none; }
+  }
+</style>

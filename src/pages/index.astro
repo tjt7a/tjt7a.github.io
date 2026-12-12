@@ -3,9 +3,8 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { byRecency } from '../lib/publications';
 import Publication from '../components/Publication.astro';
-import NoteList from '../components/NoteList.astro';
+import OfficeTour from '../components/OfficeTour.astro';
 import { site } from '../site.config';
-import { getNotes } from '../lib/wiki';
 
 const selected = (await getCollection('publications', ({ data }) => data.selected))
   .sort(byRecency)
@@ -14,7 +13,6 @@ const current = (await getCollection('projects', ({ data }) => data.status === '
   (a, b) => a.data.order - b.data.order,
 );
 const featured = current.slice(0, 3);
-const recentNotes = (await getNotes()).slice(0, 4);
 ---
 
 <Base>
@@ -70,13 +68,13 @@ const recentNotes = (await getNotes()).slice(0, 4);
     </>
   )}
 
-  {recentNotes.length > 0 && (
+  {site.officeTour && (
     <>
-      <h2 class="section-title">Recently in the wiki</h2>
-      <NoteList notes={recentNotes} />
-      <p class="sans small"><a class="more" href="/wiki/">Browse the wiki →</a></p>
+      <h2 class="section-title">Visit my office</h2>
+      <OfficeTour />
     </>
   )}
+
 </Base>
 
 <style>
