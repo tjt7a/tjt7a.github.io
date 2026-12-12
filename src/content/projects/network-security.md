@@ -1,6 +1,7 @@
 ---
 title: Accelerated Network Security
 summary: Processing network and system security logs at 100 Gbps+ with FPGA engines and near-data processing.
+shortTitle: Security log processing
 status: active
 order: 4
 ---

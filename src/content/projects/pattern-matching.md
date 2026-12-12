@@ -1,6 +1,7 @@
 ---
 title: High-Throughput Pattern Matching and Regular Expressions
 summary: Processing regular expressions at gigabit network speeds with FPGA engines, along with the semantics, synthesis, and debugging tools that make them usable.
+shortTitle: High-throughput regular expression matching
 status: active
 order: 2
 publications:

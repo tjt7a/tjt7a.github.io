@@ -2,6 +2,7 @@
 title: Automata Processing Architectures and Benchmarks
 summary: Characterizing and programming spatial automata-processing hardware such as Micron's Automata Processor and FPGAs, including the ANMLzoo and AutomataZoo benchmark suites and automata-based machine learning.
 status: past
+years: 2015–2019
 order: 10
 publications:
   - wadden-2018-automatazoo

@@ -12,15 +12,6 @@ export const site = {
     'I am a Research Scientist in the Department of Computer Science at the University of Virginia, where I also earned my B.S., M.E., and Ph.D. in Computer Engineering and was a postdoctoral researcher. My research is in automata computing: making pattern matching and automata processing fast through FPGA and in-memory accelerators, benchmark suites, compilers, and debugging tools.',
     'My current work spans pre-silicon and runtime hardware verification, hardware specification mining, LLM-driven hardware synthesis, FPGA-accelerated bioinformatics, and high-speed regular expression and security log processing.',
   ],
-  interests: [
-    'Automata computing',
-    'Hardware acceleration & FPGAs',
-    'Hardware verification',
-    'Regular expressions & pattern matching',
-    'Bioinformatics',
-    'Network security',
-    'Machine learning',
-  ],
   // Remove any you don't use.
   links: [
     { label: 'GitHub', href: 'https://github.com/tjt7a' },
@@ -39,7 +30,6 @@ export const site = {
 };
 
 export const nav = [
-  { label: 'Home', href: '/' },
   { label: 'Research', href: '/research/' },
   { label: 'Publications', href: '/publications/' },
   { label: 'CV', href: '/cv/' },

@@ -1,5 +1,7 @@
 # CV sections, shown in this order on /cv/. Publications are appended automatically
 # from publications.yaml. Add, remove, or rename sections freely; each needs a unique id.
+# `details` can be one string or a list (shown as bullets). `plain: true` on a section
+# turns off the bold on each entry's main line. Leave `when` as "" for undated entries.
 
 - id: appointments
   title: Academic Appointments
@@ -7,7 +9,11 @@
     - when: 2021 – present
       what: Research Scientist
       where: Department of Computer Science, University of Virginia
-      details: "Research in LLM-driven hardware synthesis, hardware specification mining, pre-silicon and runtime hardware verification, FPGA-accelerated bioinformatics, accelerated network security, and high-speed regular expression processing. Mentor three undergraduate and three graduate students. Administer the lab's FPGA- and GPU-equipped research machines. Wrote quarterly research reports for the CRISP multi-university research center (2019–2023)."
+      details:
+        - Research in LLM-driven hardware synthesis, hardware specification mining, pre-silicon and runtime hardware verification, FPGA-accelerated bioinformatics, accelerated network security, and high-speed regular expression processing.
+        - Mentor three undergraduate and three graduate students.
+        - Administer the lab's FPGA- and GPU-equipped research machines.
+        - Wrote quarterly research reports for the CRISP multi-university research center (2019–2023).
     - when: 2019 – 2021
       what: Postdoctoral Researcher
       where: Department of Computer Science, University of Virginia
@@ -65,7 +71,7 @@
     - when: 2016
       what: First Place Graduate Team, UVA DataFest
       details: UVA's inaugural DataFest competition
-    - when: —
+    - when: ""
       what: Eagle Scout Award
       where: Leavenworth, KS
 
@@ -136,7 +142,7 @@
     - when: Fall 2014
       what: Graduate Teaching Assistant, FPGA-based 4th-year Capstone
       where: University of Virginia
-    - when: —
+    - when: ""
       what: Tutor, Center for Diversity in Engineering
       details: Electronics, digital logic design, theory of computation, computer architecture.
 
@@ -161,6 +167,7 @@
 
 - id: skills
   title: Skills & Certifications
+  plain: true
   entries:
     - when: Languages
       what: Python, C/C++, Vitis HLS, Verilog, Rust, Java

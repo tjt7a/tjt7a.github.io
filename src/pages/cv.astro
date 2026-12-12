@@ -8,7 +8,10 @@ import { site } from '../site.config';
 
 // Only show the download button once the PDF has been added to public/.
 const pdf = site.cv.pdf && existsSync(`public${site.cv.pdf}`) ? site.cv.pdf : null;
-const sections = (await getCollection('cv')).map((s) => s.data).sort((a, b) => a.order - b.order);
+const sections = (await getCollection('cv'))
+  .map((s) => ({ ...s.data, id: s.id }))
+  .sort((a, b) => a.order - b.order);
+const jumpLabel = (id: string) => id.charAt(0).toUpperCase() + id.slice(1);
 const pubs = (await getCollection('publications')).sort(byRecency);
 const pubGroups = [
   { label: 'Journal articles', types: ['journal'] },
@@ -29,16 +32,25 @@ const pubGroups = [
     {pdf && <a class="download no-print" href={pdf}>Download PDF</a>}
   </header>
 
+  <nav class="jump no-print" aria-label="CV sections">
+    {sections.map((s) => <a href={`#${s.id}`}>{jumpLabel(s.id)}</a>)}
+    <a href="#publications">Publications</a>
+  </nav>
+
   {sections.map((section) => (
     <>
-      <h2 class="section-title">{section.title}</h2>
+      <h2 class="section-title" id={section.id}>{section.title}</h2>
       <dl class="cv-list">
         {section.entries.map((e) => (
           <>
             <dt>{e.when}</dt>
             <dd>
-              <strong>{e.what}</strong>{e.where && <>, {e.where}</>}
-              {e.details && <div class="muted small">{e.details}</div>}
+              {section.plain ? e.what : <strong>{e.what}</strong>}{e.where && <>, {e.where}</>}
+              {Array.isArray(e.details) ? (
+                <ul class="cv-bullets muted small">{e.details.map((d) => <li>{d}</li>)}</ul>
+              ) : (
+                e.details && <div class="muted small">{e.details}</div>
+              )}
             </dd>
           </>
         ))}
@@ -46,11 +58,11 @@ const pubGroups = [
     </>
   ))}
 
-  <h2 class="section-title">Publications</h2>
+  <h2 class="section-title" id="publications">Publications</h2>
   {pubGroups.map((g) => (
     <>
       <h3>{g.label}</h3>
-      <ol class="cv-pubs">{g.items.map((pub) => <Publication pub={pub} />)}</ol>
+      <ol class="cv-pubs">{g.items.map((pub) => <Publication pub={pub} full />)}</ol>
     </>
   ))}
 
@@ -83,6 +95,19 @@ const pubGroups = [
   }
   .cv-list dt { font-family: var(--sans); font-size: 0.88rem; color: var(--muted); padding-top: 0.15rem; }
   .cv-list dd { margin: 0; }
+  .cv-bullets { margin: 0.3rem 0 0; padding-left: 1.1rem; }
+  .cv-bullets li { margin-bottom: 0.15rem; }
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    padding: 0.3rem 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .jump a { padding: 0.35rem 0; }
   .cv-pubs { padding-left: 1.5rem; }
   h3 { font-size: 1rem; margin-top: 1.5rem; }
   @media (max-width: 34rem) {

@@ -14,6 +14,10 @@ const projects = defineCollection({
     summary: z.string(),
     status: z.enum(['active', 'past']).default('active'),
     order: z.number().default(100),
+    // Short label for the home page pills; falls back to the title.
+    shortTitle: z.string().optional(),
+    // Shown beside past projects on the Research page, e.g. "2015–2019".
+    years: z.string().optional(),
     links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
     // Publication ids from src/data/publications.yaml, listed at the bottom of the project page.
     publications: z.array(reference('publications')).default([]),
@@ -40,6 +44,7 @@ const publications = defineCollection({
     title: z.string(),
     authors: z.array(z.string()),
     venue: z.string(),
+    short: z.string().optional(),
     year: z.number(),
     type: z.enum(['journal', 'conference', 'workshop', 'preprint', 'thesis', 'other']),
     selected: z.boolean().default(false),
@@ -55,12 +60,13 @@ const cv = defineCollection({
   schema: z.object({
     title: z.string(),
     order: z.number(),
+    plain: z.boolean().default(false),
     entries: z.array(
       z.object({
         when: z.coerce.string(),
         what: z.string(),
         where: z.string().optional(),
-        details: z.string().optional(),
+        details: z.union([z.string(), z.array(z.string())]).optional(),
       }),
     ),
   }),

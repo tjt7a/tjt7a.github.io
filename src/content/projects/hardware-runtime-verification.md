@@ -1,6 +1,7 @@
 ---
 title: Hardware Verification and Specification Mining
 summary: Pre-silicon hardware verification with formal tools and runtime monitors, and mining specifications from execution traces for runtime verification.
+shortTitle: Hardware verification & specification mining
 status: active
 order: 1
 publications:

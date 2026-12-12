@@ -3,10 +3,8 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const groups = [
-  { label: 'Current projects', items: projects.filter((p) => p.data.status === 'active') },
-  { label: 'Past projects', items: projects.filter((p) => p.data.status === 'past') },
-];
+const current = projects.filter((p) => p.data.status === 'active');
+const past = projects.filter((p) => p.data.status === 'past');
 ---
 
 <Base title="Research" description="Research projects">
@@ -14,23 +12,45 @@ const groups = [
     <h1>Research</h1>
   </header>
 
-  {groups.filter((g) => g.items.length).map((g) => (
+  {current.length > 0 && (
     <>
-      <h2 class="section-title">{g.label}</h2>
-      <ul class="plain-list">
-        {g.items.map((p) => (
-          <li class="project">
-            <a class="project-title" href={`/research/${p.id}/`}>{p.data.title}</a>
+      <h2 class="section-title">Current projects</h2>
+      <ul class="plain-list cards">
+        {current.map((p) => (
+          <li class="card">
+            <a class="title-link card-title" href={`/research/${p.id}/`}>{p.data.title}</a>
             <p>{p.data.summary}</p>
           </li>
         ))}
       </ul>
     </>
-  ))}
+  )}
+
+  {past.length > 0 && (
+    <>
+      <h2 class="section-title">Past projects</h2>
+      <ul class="plain-list past">
+        {past.map((p) => (
+          <li>
+            <a href={`/research/${p.id}/`}>{p.data.title}</a>
+            {p.data.years && <span class="muted"> · {p.data.years}</span>}
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
 </Base>
 
 <style>
-  .project { margin-bottom: 1.5rem; }
-  .project-title { font-family: var(--sans); font-weight: 600; font-size: 1.1rem; }
-  .project p { margin: 0.25rem 0 0; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 0.75rem; }
+  .cards > .card {
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+    background: var(--surface);
+  }
+  .card-title { display: block; font-family: var(--sans); font-weight: 600; font-size: 1rem; line-height: 1.35; }
+  .card p { font-size: 0.95rem; line-height: 1.5; margin: 0.35rem 0 0; }
+  .past li { font-size: 0.98rem; margin-bottom: 0.4rem; }
 </style>

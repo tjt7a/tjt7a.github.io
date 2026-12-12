@@ -8,6 +8,15 @@ import { site } from '../site.config';
 const pubs = (await getCollection('publications')).sort(byRecency);
 const years = [...new Set(pubs.map((p) => p.data.year))];
 const scholar = site.links.find((l) => l.label === 'Google Scholar');
+
+const groupOf = (type: string) => (type === 'journal' || type === 'conference' ? type : 'other');
+const count = (key: string) => pubs.filter((p) => groupOf(p.data.type) === key).length;
+const filters = [
+  { key: 'all', label: 'All', n: pubs.length },
+  { key: 'journal', label: 'Journal', n: count('journal') },
+  { key: 'conference', label: 'Conference', n: count('conference') },
+  { key: 'other', label: 'Workshop and preprint', n: count('other') },
+].filter((f) => f.n > 0);
 ---
 
 <Base title="Publications" description={`Publications by ${site.name}`}>
@@ -16,12 +25,64 @@ const scholar = site.links.find((l) => l.label === 'Google Scholar');
     {scholar && <p class="sans small">Also on <a href={scholar.href}>Google Scholar</a>.</p>}
   </header>
 
+  <div class="filters no-print" role="group" aria-label="Filter publications by type">
+    {filters.map((f) => (
+      <button type="button" data-filter={f.key} aria-pressed={f.key === 'all' ? 'true' : 'false'}>
+        {f.label} {f.n}
+      </button>
+    ))}
+  </div>
+
   {years.map((year) => (
-    <>
-      <h2 class="section-title">{year}</h2>
+    <section class="year">
+      <h2 class="year-title">{year}</h2>
       <ul class="plain-list">
         {pubs.filter((p) => p.data.year === year).map((pub) => <Publication pub={pub} />)}
       </ul>
-    </>
+    </section>
   ))}
 </Base>
+
+<script>
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.filters button')];
+  const groupOf = (type?: string) => (type === 'journal' || type === 'conference' ? type : 'other');
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter!;
+      for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
+      for (const year of document.querySelectorAll<HTMLElement>('.year')) {
+        let shown = 0;
+        for (const li of year.querySelectorAll<HTMLLIElement>('li.pub')) {
+          const match = filter === 'all' || groupOf(li.dataset.type) === filter;
+          li.hidden = !match;
+          if (match) shown++;
+        }
+        year.hidden = shown === 0;
+      }
+    });
+  }
+</script>
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 2rem; }
+  .filters button {
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .filters button:hover { border-color: var(--accent); }
+  .filters button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .year { margin-bottom: 2.25rem; }
+  .year-title {
+    font-size: 1.5rem;
+    font-variant-numeric: tabular-nums;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.3rem;
+    margin: 0 0 1rem;
+  }
+</style>

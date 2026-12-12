@@ -1,6 +1,7 @@
 ---
 title: LLM-Driven Hardware Synthesis
 summary: Using large language models to synthesize hardware modules for FPGA deployment.
+shortTitle: LLM-driven hardware synthesis
 status: active
 order: 5
 ---

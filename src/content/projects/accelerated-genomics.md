@@ -1,6 +1,7 @@
 ---
 title: Hardware-Accelerated Genomics
 summary: Accelerating CRISPR/Cas9 binding-site and off-target discovery with FPGA automata processing.
+shortTitle: FPGA-accelerated genomics
 status: active
 order: 3
 publications:

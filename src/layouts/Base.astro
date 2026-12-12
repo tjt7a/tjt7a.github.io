@@ -57,6 +57,10 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 
 <style>
   .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bg);
     border-bottom: 1px solid var(--border);
     font-family: var(--sans);
   }
@@ -79,6 +83,12 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   nav a { color: var(--muted); text-decoration: none; }
   nav a:hover, nav a[aria-current='page'] { color: var(--text); }
   nav a[aria-current='page'] { font-weight: 500; }
+  /* Phones: tighten the header so the name and nav share one line. */
+  @media (max-width: 34rem) {
+    .header-inner { gap: 0.5rem 0.75rem; }
+    .site-name { font-size: 1rem; }
+    nav { gap: 0.25rem 0.85rem; font-size: 0.9rem; }
+  }
   main { padding-bottom: 4rem; min-height: 70vh; }
   .site-footer {
     border-top: 1px solid var(--border);

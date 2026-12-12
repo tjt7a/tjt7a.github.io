@@ -9,16 +9,23 @@ import { getNotes } from '../lib/wiki';
 
 const selected = (await getCollection('publications', ({ data }) => data.selected))
   .sort(byRecency)
-  .slice(0, 5);
+  .slice(0, 3);
+const current = (await getCollection('projects', ({ data }) => data.status === 'active')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const featured = current.slice(0, 3);
 const recentNotes = (await getNotes()).slice(0, 4);
 ---
 
 <Base>
   <section class="intro">
     {site.photo && <img class="photo" src={site.photo} alt={`Photo of ${site.name}`} width="160" height="160" />}
-    <div>
-      <h1>{site.name}</h1>
-      <p class="role">{site.title}<br />{site.affiliation}</p>
+    <div class="intro-text">
+      <div class="who">
+        <h1>{site.name}</h1>
+        <p class="role">{site.title}</p>
+      </div>
+      <p class="role affiliation">{site.affiliation}</p>
       <div class="link-row">
         <a href={`mailto:${site.email}`}>Email</a>
         <a href="/cv/">CV</a>
@@ -29,8 +36,31 @@ const recentNotes = (await getNotes()).slice(0, 4);
 
   {site.bio.map((p) => <p>{p}</p>)}
 
-  <h2 class="section-title">Research interests</h2>
-  <ul class="pill-row">{site.interests.map((i) => <li class="pill">{i}</li>)}</ul>
+  {current.length > 0 && (
+    <>
+      <h2 class="section-title">Current work</h2>
+      <ul class="pill-row">
+        {current.map((p) => (
+          <li><a class="pill" href={`/research/${p.id}/`}>{p.data.shortTitle ?? p.data.title}</a></li>
+        ))}
+      </ul>
+    </>
+  )}
+
+  {featured.length > 0 && (
+    <>
+      <h2 class="section-title">Current projects</h2>
+      <ul class="plain-list">
+        {featured.map((p) => (
+          <li class="project">
+            <a class="title-link project-title" href={`/research/${p.id}/`}>{p.data.title}</a>
+            <p>{p.data.summary}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="sans small"><a href="/research/">All research →</a></p>
+    </>
+  )}
 
   {selected.length > 0 && (
     <>
@@ -59,5 +89,24 @@ const recentNotes = (await getNotes()).slice(0, 4);
   }
   .photo { width: 160px; height: 160px; object-fit: cover; border-radius: 50%; }
   .intro h1 { margin-bottom: 0.25rem; }
-  .role { margin: 0 0 0.6rem; color: var(--muted); }
+  .role { margin: 0; color: var(--muted); }
+  .affiliation { margin-bottom: 0.6rem; }
+  .project { margin-bottom: 1.25rem; }
+  .project-title { font-family: var(--sans); font-weight: 600; font-size: 1.02rem; }
+  .project p { margin: 0.2rem 0 0; }
+
+  /* Phones: a small photo beside the name, so the bio starts on the first screen. */
+  @media (max-width: 34rem) {
+    .intro {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.5rem 1rem;
+      margin: 1.75rem 0 1.25rem;
+    }
+    .intro-text { display: contents; }
+    .photo { width: 88px; height: 88px; }
+    .intro h1 { font-size: 1.6rem; }
+    .affiliation, .intro .link-row { grid-column: 1 / -1; }
+    .affiliation { margin-bottom: 0; }
+  }
 </style>
